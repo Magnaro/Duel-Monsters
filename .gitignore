@@ -1,0 +1,11 @@
+node_modules/
+dist/
+native/build/
+native/*.obj
+native/*.exp
+native/*.lib
+native/*.pdb
+windbot/**/obj/
+data/
+*.log
+.env

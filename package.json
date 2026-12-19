@@ -1,0 +1,21 @@
+{
+  "name": "yugi-duel-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:core": "node scripts/build-ocgcore.mjs",
+    "build:windbot": "dotnet build windbot/net8/WindBot.csproj -c Release -p:PublishAot=false -o windbot/out/bin",
+    "build:shared": "npm --workspace @yugi/shared run build",
+    "build:server": "npm --workspace @yugi/server run build",
+    "build:client": "npm --workspace @yugi/client run build",
+    "build": "npm run build:shared && npm run build:server && npm run build:client",
+    "dev:server": "npm --workspace @yugi/server run dev",
+    "dev:client": "npm --workspace @yugi/client run dev",
+    "start": "npm --workspace @yugi/server run start",
+    "test": "npm --workspace @yugi/server run test",
+    "bots": "npm --workspace @yugi/server run bots"
+  }
+}
